@@ -11,9 +11,6 @@ subPackage "modules/hookset-libc"
 subPackage "modules/hookset-wasm"
 subPackage "modules/hookset-dgc"
 
-// Needed for ddox.
-dflags "-oq" platform="ldc"
-
 configuration "library" {
     targetType "staticLibrary"
 }
