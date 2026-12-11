@@ -5,7 +5,7 @@ authors "Kitsunebi Games" "Luna" "Inochi2D Project"
 license "BSL-1.0"
 targetPath "out/"
 
-toolchainRequirements ldc=">=1.40.0" frontend=">=2.106"
+toolchainRequirements ldc=">=1.40.0" nmc="*" frontend=">=2.106"
 
 subPackage "modules/hookset-libc"
 subPackage "modules/hookset-wasm"
@@ -13,11 +13,16 @@ subPackage "modules/hookset-dgc"
 
 configuration "library" {
     targetType "staticLibrary"
+    libs "stdc++" platform="linux-gdc"
+    libs "c++" "c++abi" platform="linux-ldc"
+    libs "c++" "c++abi" platform="linux-nmc"
 }
 
 configuration "unittest" {
     targetType "autodetect"
-    libs "stdc++" platform="linux"
+    libs "stdc++" platform="linux-gdc"
+    libs "c++" "c++abi" platform="linux-ldc"
+    libs "c++" "c++abi" platform="linux-nmc"
     libs "c++" platform="osx"
     
     dependency "silly" version="~>1.1.1"
@@ -27,8 +32,9 @@ configuration "unittest" {
 
 configuration "unittest-gc" {
     targetType "autodetect"
-    libs "stdc++" platform="linux"
-    libs "c++" platform="osx"
+    libs "stdc++" platform="linux-gdc"
+    libs "c++" "c++abi" platform="linux-ldc"
+    libs "c++" "c++abi" platform="linux-nmc"
 
     dependency "numem:hookset-dgc" version="*"
     dependency "silly" version="~>1.1.1"
