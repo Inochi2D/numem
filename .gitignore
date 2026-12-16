@@ -8,7 +8,6 @@ docs/
 *.obj
 *.lst
 
-out/
 dub.selections.json
 __dummy_docs/
 
@@ -18,3 +17,7 @@ __dummy_docs/
 # Other Junk
 .DS_Store
 .vscode/
+
+# Meson & dub
+build/
+out/

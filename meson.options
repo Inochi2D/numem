@@ -1,0 +1,1 @@
+option('numem_backend', type: 'combo', choices: ['libc', 'wasm', 'dgc'], description: 'The backend to use for malloc, free, etc.')
