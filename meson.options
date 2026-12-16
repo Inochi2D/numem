@@ -1,1 +1,3 @@
-option('numem_backend', type: 'combo', choices: ['libc', 'wasm', 'dgc'], description: 'The backend to use for malloc, free, etc.')
+option('numem_backend', type: 'combo', choices: ['libc', 'wasm', 'dgc'], value: 'libc',
+	description: 'The backend to use for malloc, free, etc.'
+)

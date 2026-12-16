@@ -1,10 +1,10 @@
-project('numem', 'd', version: '1.6.15')
+project('numem', 'd', version: '1.6.15', meson_version: '>=1.4.0')
 
 # Handle options.
 backend = get_option('numem_backend')
 
 # numem sources.
-numem_inc = ['source/']
+numem_inc = include_directories('source/')
 numem_src = files(
 	'source/numem/core/atomic.d',
 	'source/numem/core/attributes.d',
@@ -34,20 +34,20 @@ numem_src = files(
 
 # Select backend
 if backend == 'libc'
-	add_global_arguments('--defaultlib=', language: 'd')
+	add_project_arguments('--defaultlib=', language: 'd')
 	
 	# Do nothing, is already implemented in core code.
 elif backend == 'wasm'
-	add_global_arguments('--defaultlib=', language: 'd')
+	add_project_arguments('--defaultlib=', language: 'd')
 	
-	numem_inc += 'modules/hookset-wasm/source/'
+	numem_inc += include_directories('modules/hookset-wasm/source/')
 	numem_src += files(
 		'modules/hookset-wasm/source/hookset.d',
 		'modules/hookset-wasm/source/walloc.d',
 	)
 elif backend == 'dgc'
 
-	numem_inc += 'modules/hookset-wasm/source/'
+	numem_inc += include_directories('modules/hookset-wasm/source/')
 	numem_src += files(
 		'modules/hookset-wasm/source/hookset.d',
 		'modules/hookset-wasm/source/walloc.d',
@@ -61,15 +61,20 @@ numem_lib = library(
 	include_directories: numem_inc,
 	install: true,
 )
-numem_dep = declare_dependency(include_directories: numem_inc, link_with: numem_lib)
+numem_dep = declare_dependency(
+	include_directories: numem_inc, 
+	link_with: numem_lib
+)
 
 # Installation.
-pkgc = import('pkgconfig')
-pkgc.generate(
-	name: 'numem',
-	libraries: [numem_lib],
-	subdirs: 'd/numem',
-	version: meson.project_version(),
-	description: 'NuMem',
-)
-install_subdir('source/numem/', install_dir: 'include/d/numem/')
+if not meson.is_subproject()
+	pkgc = import('pkgconfig')
+	pkgc.generate(
+		name: 'numem',
+		libraries: [numem_lib],
+		subdirs: 'd/numem',
+		version: meson.project_version(),
+		description: 'NuMem',
+	)
+	install_subdir('source/numem/', install_dir: 'include/d/numem/')
+endif
